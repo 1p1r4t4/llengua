@@ -91,7 +91,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
     <div class="modes">
       <button class="mode" data-mode="caça"><h3>Caça triangles</h3><p>Toca les paraules que són determinants, noms…</p><span class="rec" data-rec="caça"></span></button>
       <button class="mode" data-mode="articles"><h3>Gènere i nombre</h3><p>El, la, l', els, les: quin va bé?</p><span class="rec" data-rec="articles"></span></button>
-      <button class="mode" data-mode="misteri"><h3>Paraules misterioses</h3><p>Les 9 paraules dels apunts: nespla, formiguer, ormeigos…</p><span class="rec" data-rec="misteri"></span></button>
+      <button class="mode" data-mode="misteri"><h3>Paraules misterioses</h3><p>Les 9 paraules dels apunts: nespla, formiguer, ormejos…</p><span class="rec" data-rec="misteri"></span></button>
       <button class="mode final" data-mode="repte"><h3>Repte final</h3><p>Una mica de tot. Pots superar el teu rècord?</p><span class="rec" data-rec="repte"></span></button>
     </div>
   </section>
@@ -179,7 +179,7 @@ const NOMS=[
 ['bicicleta','la','f','s'],['paret','la','f','s'],['taula','la','f','s'],['pintura','la','f','s'],['casa','la','f','s'],['finestra','la','f','s'],['motxilla','la','f','s'],['cadira','la','f','s'],['lluna','la','f','s'],
 ['univers','l\'','m','s'],['arbre','l\'','m','s'],['ocell','l\'','m','s'],['avió','l\'','m','s'],['home','l\'','m','s'],
 ['escola','l\'','f','s'],['aigua','l\'','f','s'],['illa','l\'','f','s'],['hora','l\'','f','s'],['ombra','l\'','f','s'],
-['cotxes','els','m','p'],['llapis','els','m','p'],['arbres','els','m','p'],['mobles','els','m','p'],['llibres','els','m','p'],['ocells','els','m','p'],['avions','els','m','p'],['gats','els','m','p'],
+['cotxes','els','m','p'],['arbres','els','m','p'],['mobles','els','m','p'],['llibres','els','m','p'],['ocells','els','m','p'],['avions','els','m','p'],['gats','els','m','p'],
 ['pintures','les','f','p'],['sabates','les','f','p'],['taules','les','f','p'],['cases','les','f','p'],['finestres','les','f','p'],['escoles','les','f','p'],['illes','les','f','p'],['cadires','les','f','p']
 ];
 const ARTS=['el','la',"l'",'els','les'];
@@ -188,15 +188,15 @@ const join=(a,n)=>a==="l'"?"l'"+n:a+' '+n;
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 const MISTERI=[
-{id:'nespla',w:'nespla',def:"Un cop quan et fas mal. També és el nom d'una fruita.",ex:'Me vaig pegar una nespla amb la bici.',blank:'Me vaig pegar una ____ amb la bici.',fill:'nespla'},
+{id:'nespla',w:'nespla',def:"Cop fort que et fa mal. També és el nom d'una fruita.",ex:'Em vaig pegar una nespla amb la bici.',blank:'Em vaig pegar una ____ amb la bici.',fill:'nespla'},
 {id:'formiguer',w:'fer formiguer',def:'Fer un caramull de troncs per fer foc.',ex:'A foravila férem formiguer perquè feia fred.',blank:'A foravila férem ____ perquè feia fred.',fill:'formiguer'},
 {id:'enterrossall',w:'enterrossall',def:"Conjunt de pedres caigudes per l'enfondrament d'una paret a foravila.",ex:'Passejant per foravila vaig topar amb un enterrossall.',blank:'Passejant per foravila vaig topar amb un ____.',fill:'enterrossall'},
 {id:'feredat',w:'fer feredat',def:'Causar horror, por intensa, esgarrifances o una gran admiració mesclada amb espant.',ex:'La meva amiga es va fer un tall que feia feredat.',blank:'La meva amiga es va fer un tall que feia ____.',fill:'feredat'},
 {id:'assabentat',w:'assabentat',def:"Estar al corrent d'una informació.",ex:'Mentre mirava la tele em vaig assabentar del resultat del partit.',blank:'Mentre mirava la tele em vaig ____ del resultat del partit.',fill:'assabentar'},
-{id:'sollar',w:'sollar',def:'Embrutar.',ex:'Aquest estiu me vaig menjar un gelat i me vaig sollar.',blank:'Aquest estiu me vaig menjar un gelat i me vaig ____.',fill:'sollar'},
+{id:'sollar',w:'sollar',def:'Embrutar.',ex:'Aquest estiu em vaig menjar un gelat i em vaig sollar.',blank:'Aquest estiu em vaig menjar un gelat i em vaig ____.',fill:'sollar'},
 {id:'quarterada',w:'quarterada',def:'Unitat de mesura de superfície tradicional a les Illes Balears (7.103 m²).',ex:'El meu foravila fa 2 quarterades.',blank:'El meu foravila fa 2 ____.',fill:'quarterades'},
 {id:'estotjar',w:'estotjar',def:'Desar, guardar alguna cosa.',ex:"Ha arribat el fred i he estotjat la roba d'estiu.",blank:"Ha arribat el fred i he ____ la roba d'estiu.",fill:'estotjat'},
-{id:'ormeigos',w:'ormeigos',def:"Conjunt d'estris que necessitam per fer una cosa en concret.",ex:'Hem preparat els ormeigos per anar a pescar.',blank:'Hem preparat els ____ per anar a pescar.',fill:'ormeigos'}
+{id:'ormejos',w:'ormejos',def:"Conjunt d'estris que necessitam per fer una cosa en concret.",ex:'Hem preparat els ormejos per anar a pescar.',blank:'Hem preparat els ____ per anar a pescar.',fill:'ormejos'}
 ];
 
 /* ---------- Estat ---------- */
@@ -224,7 +224,7 @@ function qArticle(){
   const t=pick(['art','gn','frase']);const n=pick(NOMS);
   if(t==='art')return{kind:'mc',key:'a'+n[0],tag:'Determinant',cols:true,prompt:`Quin determinant va bé?<br><em>___ ${esc(n[0])}</em>`,opts:shuf(ARTS),ans:n[1],why:`${cap(join(n[1],n[0]))}: ${GN[n[2]+n[3]]}.`};
   if(t==='gn')return{kind:'mc',key:'g'+n[0],tag:'Gènere i nombre',prompt:`Com és <em>${esc(cap(join(n[1],n[0])))}</em>?`,opts:shuf(Object.values(GN)),ans:GN[n[2]+n[3]],why:`El determinant i el nom concorden en gènere i nombre.`};
-  const wrong=shuf(ARTS.filter(a=>a!==n[1])).slice(0,2);
+  const voc=/^[aeiouàèéíòóúh]/i.test(n[0]);const wrong=shuf(ARTS.filter(a=>a!==n[1]&&(voc||a!=="l'"))).slice(0,2);
   return{kind:'mc',key:'f'+n[0],tag:'Concordança',prompt:'Quina està ben escrita?',opts:shuf([n[1],...wrong].map(a=>cap(join(a,n[0])))),ans:cap(join(n[1],n[0])),why:`Es diu ${cap(join(n[1],n[0]))}.`};
 }
 function pickWord(){
@@ -284,7 +284,7 @@ function render(){
       box.querySelectorAll('.ch').forEach(x=>{x.disabled=true;if(q.opts[x.dataset.k]===q.ans)x.classList.add('ok')});
       if(!good)b.classList.add('ko');
       if(q.mid){weights[q.mid]=Math.max(1,(weights[q.mid]||1)+(good?-.5:1.5));LS.set('w',weights)}
-      answer(good,q.why,q.ans);
+      answer(good,q.why,q.mid?cap(MISTERI.find(m=>m.id===q.mid).w):q.ans);
     });
   }
 }
@@ -296,10 +296,10 @@ function answer(good,why,label){
     $('#q').insertAdjacentHTML('beforeend',`<div class="fb ok">Molt bé! +${p}${G.streak>=3&&!isRetry?' (bonus de ratxa)':''}<small>${why}</small></div>`);
   }else{
     G.streak=0;
-    if(!isRetry){G.fails.push(label);const copy={...q};const pos=Math.min(G.qs.length,G.i+3);G.qs.splice(pos,0,copy);G.retry=new Set([...G.retry].map(x=>x>=pos?x+1:x));G.retry.add(pos)}
+    if(!isRetry){G.fails.push(label);const copy={...q};if(copy.opts&&copy.opts.length>2)copy.opts=shuf(copy.opts);const pos=Math.min(G.qs.length,G.i+3);G.qs.splice(pos,0,copy);G.retry=new Set([...G.retry].map(x=>x>=pos?x+1:x));G.retry.add(pos)}
     $('#q').insertAdjacentHTML('beforeend',`<div class="fb ko">${isRetry?'Encara no…':'Uix! Aquesta tornarà a sortir.'}<small>${why}</small></div>`);
   }
-  $('#q').insertAdjacentHTML('beforeend',`<button class="go" id="nx">${G.i+1<G.qs.length?'Següent':'Veure resultat'}</button>`);
+  $('#q').insertAdjacentHTML('beforeend',`<button class="go" id="nx">${G.i+1<G.qs.length?'Següent':'Mostra el resultat'}</button>`);
   $('#nx').focus({preventScroll:true});
   $('#nx').onclick=()=>{G.i++;G.i<G.qs.length?render():finish()};
   bar();
